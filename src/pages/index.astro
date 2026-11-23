@@ -1,0 +1,205 @@
+---
+import { Image, getImage } from "astro:assets";
+import court from "../assets/cancha-de-padel.png";
+import "../styles/global.css";
+
+const brand = "Courts Services";
+const title = "Mantenimiento de canchas de pádel en Buenos Aires | Courts Services";
+const description = "Mantenimiento, cambio de césped y reemplazo de cristales para canchas de pádel. Desde Buenos Aires, atendemos a clubes de toda la Argentina.";
+const canonical = Astro.site ? new URL("/", Astro.site) : undefined;
+const shareImage = canonical
+  ? await getImage({ src: court, width: 1200, format: "jpeg", quality: 80 })
+  : undefined;
+
+const phone = "5491125455606";
+function quoteLink(service = "") {
+  const reason = service ? ` para ${service}` : " para el mantenimiento de canchas de pádel";
+  const message = `Hola, Courts Services. Quisiera pedir un presupuesto${reason}.\nLocalidad y provincia:\nCantidad de canchas:\nTrabajo que necesito:`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+const services = [
+  {
+    name: "Cambio de césped",
+    text: "Reparamos juntas o hacemos el recambio completo del césped sintético, según el desgaste de la superficie.",
+    icon: "M3 18h18M5 18l-2-6m6 6-1-9m4 9v-6m4 6 1-9m2 9 2-6",
+  },
+  {
+    name: "Reemplazo de cristales",
+    text: "Revisamos los paños y sus fijaciones, y reemplazamos los cristales dañados de la cancha.",
+    icon: "M4 3h16v18H4zM8 11l5-5m-1 10 5-5",
+  },
+  {
+    name: "Reparación de estructuras",
+    text: "Reparamos mallas y fijaciones, y hacemos reestructuraciones parciales o totales según el relevamiento.",
+    icon: "M3 21V4h18v17M3 9h18M9 9v12m6-12v12M3 15h18M3 21h18",
+  },
+];
+
+const plans = [
+  {
+    name: "Mantenimiento Preventivo",
+    kind: "Abono por cancha",
+    text: "Para clubes que quieren conservar sus canchas en buen estado con visitas programadas.",
+    items: [
+      "Cepillado del césped y redistribución de la arena existente, cuando corresponda.",
+      "Ajuste de red y revisión visual de cristales, mallas, fijaciones y juntas del césped.",
+      "Informe breve con hallazgos y prioridades al cierre de cada visita.",
+    ],
+  },
+  {
+    name: "Puesta a Punto",
+    kind: "Por intervención",
+    text: "Para canchas con desgaste o daños puntuales que necesitan una reparación.",
+    items: [
+      "Diagnóstico inicial y reparación de los puntos acordados.",
+      "Reparación de juntas, reposición de arena o cambio de red, según el diagnóstico.",
+      "Reemplazo puntual de cristales y reparación localizada de mallas o fijaciones, si corresponde.",
+    ],
+  },
+  {
+    name: "Renovación Integral",
+    kind: "Por proyecto",
+    text: "Para canchas con desgaste generalizado o que necesitan una reestructuración.",
+    items: [
+      "Relevamiento, definición del alcance y plazo estimado.",
+      "Recambio de césped, cristales o mallas y reestructuración parcial o total, según el proyecto.",
+      "Revisión final y recomendaciones de mantenimiento.",
+    ],
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: brand,
+  description,
+  telephone: "+54 9 11 2545 5606",
+  areaServed: { "@type": "Country", name: "Argentina" },
+  ...(canonical && { url: canonical.href, logo: new URL("/courts-services.png", canonical).href }),
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d30" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    {canonical ? <link rel="canonical" href={canonical.href} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && shareImage && <>
+      <meta property="og:url" content={canonical.href} />
+      <meta property="og:image" content={new URL(shareImage.src, canonical).href} />
+      <meta property="og:image:alt" content="Vista ilustrativa de una cancha de pádel con césped azul" />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header" id="inicio">
+      <div class="wrap header-inner">
+        <a href="#inicio" class="brand"><img src="/courts-services.png" width="402" height="139" alt="Courts Services" /></a>
+        <nav aria-label="Navegación principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#planes">Paquetes</a>
+          <a href="#cobertura">Cobertura</a>
+        </nav>
+        <a class="button button-outline header-cta" href={quoteLink()}>WhatsApp</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Buenos Aires · Toda la Argentina</p>
+            <h1 id="titulo">Mantenimiento y renovación de <strong>canchas de pádel</strong></h1>
+            <p class="hero-description">Servicio técnico para clubes y complejos. Desde el cuidado periódico hasta el cambio de césped, cristales y estructuras.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href={quoteLink()}>Pedí presupuesto por WhatsApp</a>
+              <a class="text-link" href="#planes">Ver paquetes</a>
+            </div>
+          </div>
+          <figure class="hero-media">
+            <Image
+              src={court}
+              width={1120}
+              widths={[480, 760, 1120]}
+              sizes="(max-width: 48rem) 92vw, (max-width: 76rem) 49vw, 620px"
+              format="webp"
+              quality={82}
+              loading="eager"
+              fetchpriority="high"
+              alt="Cancha de pádel de césped azul con cerramiento de vidrio y malla"
+            />
+            <figcaption>Imagen ilustrativa</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section wrap" id="servicios" aria-labelledby="servicios-titulo">
+        <h2 id="servicios-titulo">Servicios para tu cancha</h2>
+        <div class="service-list">
+          {services.map(service => (
+            <article class="service">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={service.icon} /></svg>
+              </div>
+              <h3>{service.name}</h3>
+              <p>{service.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section plans" id="planes" aria-labelledby="planes-titulo">
+        <div class="wrap">
+          <h2 id="planes-titulo">Paquetes de mantenimiento</h2>
+          <p class="section-intro">Elegí el alcance según el estado de tu cancha y el trabajo que necesita.</p>
+          <div class="plan-grid">
+            {plans.map(plan => (
+              <article class="plan">
+                <p class="plan-kind">{plan.kind}</p>
+                <h3>{plan.name}</h3>
+                <p>{plan.text}</p>
+                <ul>
+                  {plan.items.map(item => <li>{item}</li>)}
+                </ul>
+                <a class="button button-outline" href={quoteLink(plan.name)} aria-label={`Consultar por ${plan.name} en WhatsApp`}>Consultar por WhatsApp</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="coverage" id="cobertura" aria-labelledby="cobertura-titulo">
+        <div class="wrap coverage-inner">
+          <div>
+            <h2 id="cobertura-titulo">Desde Buenos Aires,<br /> a toda la Argentina</h2>
+            <p>Coordinamos los trabajos según la ubicación del club y el alcance del servicio. Para visitas preventivas, consultanos por la frecuencia disponible en tu localidad.</p>
+          </div>
+          <div class="contact">
+            <h3>Contanos qué necesita tu cancha</h3>
+            <p>Indicá tu localidad y provincia, la cantidad de canchas y el trabajo a realizar. Si tenés fotos, podés adjuntarlas al chat.</p>
+            <a class="button button-primary" href={quoteLink()}>Pedí presupuesto por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <a href="#inicio" class="brand"><img src="/courts-services.png" width="402" height="139" alt="Courts Services" /></a>
+      <p>Servicio técnico de canchas de pádel</p>
+      <a class="footer-phone" href={quoteLink()} aria-label="WhatsApp al 11 2545 5606">11 2545 5606</a>
+    </footer>
+  </body>
+</html>
