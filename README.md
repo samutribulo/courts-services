@@ -1,6 +1,6 @@
-# Courts Services
+# Court Services
 
-Landing estática en Astro y CSS para clubes y complejos de pádel en la Argentina. El proyecto usa Node 22.23.4 o superior y npm.
+Landing estática en Astro y CSS para servicios de mantenimiento y renovación de canchas de pádel en la Argentina. El proyecto usa Node 22.23.4 o superior y npm.
 
 ## Vista local
 

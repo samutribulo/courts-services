@@ -1,11 +1,17 @@
 ---
 import { Image, getImage } from "astro:assets";
 import court from "../assets/cancha-de-padel.png";
+import cepillado from "../assets/carrusel/cepillado-cesped-cancha-padel.png";
+import cambioCesped from "../assets/carrusel/cambio-cesped-sintetico-padel.png";
+import reemplazoCristales from "../assets/carrusel/reemplazo-cristales-cancha-padel.png";
+import reparacionEstructura from "../assets/carrusel/reparacion-estructura-cerramiento-padel.png";
+import canchaLista from "../assets/carrusel/cancha-padel-renovada-lista.png";
+import limpiezaVidrios from "../assets/carrusel/limpieza-vidrios-cancha-padel.png";
 import "../styles/global.css";
 
-const brand = "Courts Services";
-const title = "Mantenimiento de canchas de pádel en Buenos Aires | Courts Services";
-const description = "Mantenimiento, cambio de césped y reemplazo de cristales para canchas de pádel. Desde Buenos Aires, atendemos a clubes de toda la Argentina.";
+const brand = "Court Services";
+const title = "Mantenimiento y reparación de canchas de pádel en Buenos Aires | Court Services";
+const description = "Mantenimiento y reparación de canchas de pádel en Buenos Aires. Césped sintético, vidrios y cerramientos. Presupuestos por WhatsApp en toda Argentina.";
 const canonical = Astro.site ? new URL("/", Astro.site) : undefined;
 const shareImage = canonical
   ? await getImage({ src: court, width: 1200, format: "jpeg", quality: 80 })
@@ -14,24 +20,62 @@ const shareImage = canonical
 const phone = "5491125455606";
 function quoteLink(service = "") {
   const reason = service ? ` para ${service}` : " para el mantenimiento de canchas de pádel";
-  const message = `Hola, Courts Services. Quisiera pedir un presupuesto${reason}.\nLocalidad y provincia:\nCantidad de canchas:\nTrabajo que necesito:`;
+  const message = `Hola, Court Services. Quisiera pedir un presupuesto${reason}.\nLocalidad y provincia:\nCantidad de canchas:\nTrabajo que necesito:`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
+const carouselSlides = [
+  {
+    src: cepillado,
+    alt: "Técnico haciendo cepillado mecánico del césped sintético de una cancha de pádel",
+    caption: "Cepillado mecánico del césped",
+  },
+  {
+    src: cambioCesped,
+    alt: "Técnicos instalando césped sintético nuevo para una cancha de pádel",
+    caption: "Cambio e instalación de césped sintético",
+  },
+  {
+    src: reemplazoCristales,
+    alt: "Técnico reemplazando un vidrio de cancha de pádel con ventosas",
+    caption: "Limpieza y reemplazo de vidrios",
+  },
+  {
+    src: reparacionEstructura,
+    alt: "Técnico reparando la estructura y el cerramiento metálico de una cancha de pádel",
+    caption: "Reparación de estructuras y cerramientos",
+  },
+  {
+    src: canchaLista,
+    alt: "Cancha de pádel renovada con césped azul, vidrios y cerramientos en buen estado",
+    caption: "Cancha renovada, lista para jugar",
+  },
+  {
+    src: limpiezaVidrios,
+    alt: "Operario limpiando los vidrios de una cancha de pádel con una herramienta telescópica",
+    caption: "Limpieza de vidrios",
+  },
+];
+
 const services = [
   {
-    name: "Cambio de césped",
-    text: "Reparamos juntas o hacemos el recambio completo del césped sintético, según el desgaste de la superficie.",
+    name: "Mantenimiento y cepillado",
+    text: "Hacemos mantenimiento de césped de cancha de pádel y cepillado mecánico para recuperar su superficie y distribuir la arena.",
     icon: "M3 18h18M5 18l-2-6m6 6-1-9m4 9v-6m4 6 1-9m2 9 2-6",
   },
   {
-    name: "Reemplazo de cristales",
-    text: "Revisamos los paños y sus fijaciones, y reemplazamos los cristales dañados de la cancha.",
+    name: "Cambio de césped sintético",
+    text: "Realizamos el cambio e instalación de césped sintético para pádel, con reparación de juntas y preparación de la base.",
+    icon: "M3 18h18M5 18l-2-6m6 6-1-9m4 9v-6m4 6 1-9m2 9 2-6",
+  },
+  {
+    name: "Limpieza y reemplazo de vidrios",
+    text: "Limpiamos los vidrios de las canchas y revisamos sus fijaciones; también reemplazamos paños de vidrio templado dañados.",
     icon: "M4 3h16v18H4zM8 11l5-5m-1 10 5-5",
   },
   {
     name: "Reparación de estructuras",
-    text: "Reparamos mallas y fijaciones, y hacemos reestructuraciones parciales o totales según el relevamiento.",
+    text: "Reparamos estructuras, mallas y cerramientos de canchas de pádel para resolver daños puntuales o renovar sectores completos.",
     icon: "M3 21V4h18v17M3 9h18M9 9v12m6-12v12M3 15h18M3 21h18",
   },
 ];
@@ -40,7 +84,7 @@ const plans = [
   {
     name: "Mantenimiento Preventivo",
     kind: "Abono por cancha",
-    text: "Para clubes que quieren conservar sus canchas en buen estado con visitas programadas.",
+    text: "Para quienes quieren conservar sus canchas en buen estado con visitas programadas.",
     items: [
       "Cepillado del césped y redistribución de la arena existente, cuando corresponda.",
       "Ajuste de red y revisión visual de cristales, mallas, fijaciones y juntas del césped.",
@@ -71,11 +115,27 @@ const plans = [
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   name: brand,
   description,
   telephone: "+54 9 11 2545 5606",
   areaServed: { "@type": "Country", name: "Argentina" },
+  serviceType: [
+    "Mantenimiento de canchas de pádel",
+    "Reparación de canchas de pádel",
+    "Cambio de césped sintético para pádel",
+    "Reemplazo de vidrios de canchas de pádel",
+    "Reparación de cerramientos de canchas de pádel",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de mantenimiento y renovación de canchas de pádel",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mantenimiento Preventivo" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Puesta a Punto" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Renovación Integral" } },
+    ],
+  },
   ...(canonical && { url: canonical.href, logo: new URL("/courts-services.png", canonical).href }),
 };
 ---
@@ -107,13 +167,13 @@ const structuredData = {
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site-header" id="inicio">
       <div class="wrap header-inner">
-        <a href="#inicio" class="brand"><img src="/courts-services.png" width="402" height="139" alt="Courts Services" /></a>
+        <a href="#inicio" class="brand"><img src="/courts-services.png" width="402" height="139" alt="Court Services" /></a>
         <nav aria-label="Navegación principal">
           <a href="#servicios">Servicios</a>
           <a href="#planes">Paquetes</a>
           <a href="#cobertura">Cobertura</a>
         </nav>
-        <a class="button button-outline header-cta" href={quoteLink()}>WhatsApp</a>
+        <a class="button button-whatsapp header-cta" href={quoteLink()}><img class="whatsapp-icon" src="/WhatsApp_icon.png" width="24" height="24" alt="" aria-hidden="true" /><span>Cotizá por WhatsApp</span></a>
       </div>
     </header>
 
@@ -122,26 +182,40 @@ const structuredData = {
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <p class="eyebrow"><span></span> Buenos Aires · Toda la Argentina</p>
-            <h1 id="titulo">Mantenimiento y renovación de <strong>canchas de pádel</strong></h1>
-            <p class="hero-description">Servicio técnico para clubes y complejos. Desde el cuidado periódico hasta el cambio de césped, cristales y estructuras.</p>
+            <h1 id="titulo">Mantenimiento y reparación de <strong>canchas de pádel</strong></h1>
+            <p class="hero-description">Hacemos cepillado y cambio de césped sintético, limpieza y reemplazo de vidrios, y reparación de cerramientos para clubes, complejos y propietarios de canchas. Trabajamos desde Buenos Aires y atendemos en toda la Argentina.</p>
+            <p class="experience-note"><strong>Más de 4 años de experiencia</strong> trabajando en el mantenimiento y renovación de canchas de pádel.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href={quoteLink()}>Pedí presupuesto por WhatsApp</a>
+              <a class="button button-whatsapp" href={quoteLink()}><img class="whatsapp-icon" src="/WhatsApp_icon.png" width="24" height="24" alt="" aria-hidden="true" /><span>Solicitá tu cotización</span></a>
               <a class="text-link" href="#planes">Ver paquetes</a>
             </div>
           </div>
-          <figure class="hero-media">
-            <Image
-              src={court}
-              width={1120}
-              widths={[480, 760, 1120]}
-              sizes="(max-width: 48rem) 92vw, (max-width: 76rem) 49vw, 620px"
-              format="webp"
-              quality={82}
-              loading="eager"
-              fetchpriority="high"
-              alt="Cancha de pádel de césped azul con cerramiento de vidrio y malla"
-            />
-            <figcaption>Imagen ilustrativa</figcaption>
+          <figure class="hero-media carousel" role="region" aria-roledescription="carrusel" aria-label="Servicios de Court Services">
+            <div class="carousel-track">
+              {carouselSlides.map((slide, index) => (
+                <div class:list={["carousel-slide", { "is-active": index === 0 }]} data-slide={index} aria-hidden={index === 0 ? "false" : "true"}>
+                  <Image
+                    src={slide.src}
+                    width={1120}
+                    widths={[480, 760, 1120]}
+                    sizes="(max-width: 48rem) 92vw, (max-width: 76rem) 49vw, 620px"
+                    format="webp"
+                    quality={78}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchpriority={index === 0 ? "high" : "auto"}
+                    alt={slide.alt}
+                  />
+                  <span class="carousel-caption">{slide.caption}</span>
+                </div>
+              ))}
+            </div>
+            <button class="carousel-control carousel-prev" type="button" aria-label="Imagen anterior">‹</button>
+            <button class="carousel-control carousel-next" type="button" aria-label="Imagen siguiente">›</button>
+            <div class="carousel-dots" aria-label="Seleccionar imagen">
+              {carouselSlides.map((slide, index) => (
+                <button class:list={["carousel-dot", { "is-active": index === 0 }]} type="button" aria-label={`Ver: ${slide.caption}`} aria-current={index === 0 ? "true" : "false"} data-slide-to={index}></button>
+              ))}
+            </div>
           </figure>
         </div>
       </section>
@@ -174,7 +248,7 @@ const structuredData = {
                 <ul>
                   {plan.items.map(item => <li>{item}</li>)}
                 </ul>
-                <a class="button button-outline" href={quoteLink(plan.name)} aria-label={`Consultar por ${plan.name} en WhatsApp`}>Consultar por WhatsApp</a>
+                <a class="button button-whatsapp" href={quoteLink(plan.name)} aria-label={`Cotizar el paquete ${plan.name} por WhatsApp`}><img class="whatsapp-icon" src="/WhatsApp_icon.png" width="24" height="24" alt="" aria-hidden="true" /><span>Cotizá este paquete</span></a>
               </article>
             ))}
           </div>
@@ -190,16 +264,61 @@ const structuredData = {
           <div class="contact">
             <h3>Contanos qué necesita tu cancha</h3>
             <p>Indicá tu localidad y provincia, la cantidad de canchas y el trabajo a realizar. Si tenés fotos, podés adjuntarlas al chat.</p>
-            <a class="button button-primary" href={quoteLink()}>Pedí presupuesto por WhatsApp</a>
+            <a class="button button-whatsapp" href={quoteLink()}><img class="whatsapp-icon" src="/WhatsApp_icon.png" width="24" height="24" alt="" aria-hidden="true" /><span>Solicitá cotización por WhatsApp</span></a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="wrap footer">
-      <a href="#inicio" class="brand"><img src="/courts-services.png" width="402" height="139" alt="Courts Services" /></a>
+      <a href="#inicio" class="brand"><img src="/courts-services.png" width="402" height="139" alt="Court Services" /></a>
       <p>Servicio técnico de canchas de pádel</p>
       <a class="footer-phone" href={quoteLink()} aria-label="WhatsApp al 11 2545 5606">11 2545 5606</a>
     </footer>
+    <script>
+      const carousel = document.querySelector(".carousel");
+      if (carousel) {
+        const slides = [...carousel.querySelectorAll(".carousel-slide")];
+        const dots = [...carousel.querySelectorAll(".carousel-dot")];
+        const previous = carousel.querySelector(".carousel-prev");
+        const next = carousel.querySelector(".carousel-next");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let active = 0;
+        let timer;
+
+        const showSlide = (index) => {
+          active = (index + slides.length) % slides.length;
+          slides.forEach((slide, slideIndex) => {
+            const isActive = slideIndex === active;
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
+          });
+          dots.forEach((dot, dotIndex) => {
+            const isActive = dotIndex === active;
+            dot.classList.toggle("is-active", isActive);
+            dot.setAttribute("aria-current", String(isActive));
+          });
+        };
+
+        const restartAutoplay = () => {
+          window.clearInterval(timer);
+          timer = window.setInterval(() => showSlide(active + 1), 5000);
+        };
+
+        previous?.addEventListener("click", () => { showSlide(active - 1); restartAutoplay(); });
+        next?.addEventListener("click", () => { showSlide(active + 1); restartAutoplay(); });
+        dots.forEach((dot) => dot.addEventListener("click", () => {
+          showSlide(Number(dot.dataset.slideTo));
+          restartAutoplay();
+        }));
+        carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
+        carousel.addEventListener("mouseleave", restartAutoplay);
+        carousel.addEventListener("focusin", () => window.clearInterval(timer));
+        carousel.addEventListener("focusout", (event) => {
+          if (!carousel.contains(event.relatedTarget)) restartAutoplay();
+        });
+        if (!prefersReducedMotion) restartAutoplay();
+      }
+    </script>
   </body>
 </html>
